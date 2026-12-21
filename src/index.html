@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<style>
+:root{color-scheme:dark;--ink:#f4f5f6;--mint:#74efbe;--sub:#9ba5b0;--line:#30363d;--panel:#1b2026}
+*{box-sizing:border-box}
+body{margin:0;background:#101316;color:var(--ink);font:14px/1.55 "Segoe UI","Microsoft YaHei UI",sans-serif;scrollbar-gutter:stable}
+button,input{font:inherit;color:inherit;background:transparent;border:0;outline-offset:3px}
+button{cursor:pointer;padding:0}button:hover{color:var(--mint)}button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible{outline:2px solid var(--mint)}
+svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+header{position:sticky;z-index:2;top:0;background:#101316f5;border-bottom:1px solid #282e34;backdrop-filter:blur(18px)}
+.wrap{max-width:1490px;margin:auto;padding:0 clamp(22px,4vw,68px)}
+.row{display:flex;align-items:center;gap:12px}
+nav{height:80px}
+.brand{font:bold 24px "Segoe UI";letter-spacing:-1.1px;gap:9px}
+.brand svg{height:34px;width:34px}
+#city{margin-left:12px;padding-left:22px;border-left:1px solid var(--line);gap:6px;white-space:nowrap}
+#city svg:first-child{color:var(--mint)}
+#city svg:last-child{width:14px}
+.field,.outline{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:0 13px;height:42px;gap:9px}
+.field{margin-left:auto;color:var(--sub);width:min(38vw,380px)}
+.field:focus-within{border-color:var(--mint)}
+.field input{width:0;flex:1;outline:0;color:var(--ink)}
+input::placeholder{color:#919ba6}
+#refresh{width:42px;padding:0}
+#refresh.busy svg{animation:spin 1.4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+h1,h2,p{margin:0}
+h1{font-size:29px;letter-spacing:1px}
+h2{font-size:22px}
+.section{justify-content:space-between;margin:30px 0 23px}
+#count{font-size:13px;color:var(--mint);border-radius:6px;background:#1b352e;padding:2px 9px}
+#info,.muted{color:var(--sub);font-size:13px}
+#info{margin-top:6px}
+.tabs{padding:4px;border:1px solid #282f36;border-radius:10px;background:#171b20;gap:2px}
+.tabs button{padding:6px 15px;border-radius:7px;color:var(--sub);font-size:13px}
+.tabs button.active{background:#30373e;color:white;font-weight:600}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(172px,1fr));gap:30px 21px;padding-bottom:38px}
+.film{text-align:left;min-width:0;display:block}
+.poster{position:relative;overflow:hidden;aspect-ratio: .71;background:linear-gradient(145deg,#273039,#181c22);border-radius:12px;box-shadow:0 3px 12px #0002}
+.poster:before{content:'NOWREEL';color:#6d7984;font-size:11px;letter-spacing:3px;position:absolute;top:46%;width:100%;text-align:center}
+img{position:absolute;width:100%;height:100%;object-fit:cover;inset:0;transition:transform .28s}
+.film:hover img{transform:scale(1.045)}
+.film:hover .poster{outline:2px solid #74efbeaa}
+.rating{color:#ffd273;font-weight:700}
+.badge{position:absolute;bottom:10px;right:10px;border-radius:7px;background:#101316ec;padding:3px 9px;font-size:14px}
+.film strong,.film small{display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.film strong{font-size:16px;margin:11px 0 4px}
+.film small{color:var(--sub);font-size:13px}
+.empty{text-align:center;color:var(--sub);padding:14vh 10px;grid-column:1/-1}
+.notice{padding:14px 16px;background:#28251e;border-radius:10px;margin:12px 0;color:#f8d59b;line-height:2}
+.notice button,.link{color:var(--mint);margin-left:15px}
+dialog{background:#191e24;border:1px solid #363d45;color:inherit;border-radius:19px;padding:30px;width:min(800px,94vw);max-height:90vh}
+dialog::backdrop{background:#030608cc;backdrop-filter:blur(6px)}
+.close{position:absolute;right:16px;top:14px;font-size:23px;width:34px;height:34px;border-radius:50%;background:#2b3139}
+#locations{width:min(645px,94vw)}
+#locations .field{width:100%;margin:18px 0}
+#places{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;max-height:45vh;overflow:auto;margin-top:10px}
+#places button{border-radius:8px;background:#242a32;padding:9px 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#places .active{color:#101316;background:var(--mint)}
+.details{display:grid;grid-template-columns:32% 1fr;gap:30px}
+.details .poster{align-self:start}
+.details h2{margin:0 28px 7px 0;font-size:25px}
+.score{margin:15px 0 20px}
+.score b{font-size:23px;margin-right:8px}
+#credits{font-size:14px;color:#d2d9e1;line-height:1.9;white-space:pre-line}
+h3{margin:21px 0 7px;font-size:16px}
+#intro{line-height:1.95;color:#c3ccd5;white-space:pre-line}
+#open{margin-top:22px;color:var(--mint);background:#203631;border-color:#2a4c41}
+::-webkit-scrollbar{width:8px}::-webkit-scrollbar-thumb{background:#3a4249;border-radius:5px}
+[hidden]{display:none!important}
+@media(max-width:790px){#grid{grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:23px 16px}.brand{font-size:20px}.field{width:31vw}#city{padding-left:10px;margin-left:0}.details{gap:18px}dialog{padding:22px}.tabs button{padding:6px 10px}}
+</style>
+</head>
+<body>
+<header><nav class="wrap row">
+<div class="row brand"><svg viewBox="0 0 36 36"><circle fill="#74efbe" stroke="none" cx="18" cy="18" r="18"/><path fill="#101316" stroke="none" d="M14 9 27 18 14 27Z"/></svg>NowReel</div>
+<button class="row" id="city" title="切换城市"><svg viewBox="0 0 24 24"><path d="M20 10Q20 15 12 22Q4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg><span id="current"></span><svg viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></button>
+<label class="field row"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="search" type="search" aria-label="搜索本市电影" placeholder="搜索片名、导演或演员"></label>
+<button class="outline" title="刷新热映列表" aria-label="刷新" id="refresh"><svg viewBox="0 0 24 24"><path d="M20 5v6h-6M20 11a8.5 8.5 0 1 0-2 7"/></svg></button>
+</nav></header>
+<main class="wrap">
+<div class="section row">
+<div><div class="row"><h1>正在热映</h1><span id="count"></span></div><p id="info" aria-live="polite"></p></div>
+<div class="tabs row"><button class="active" id="normal">默认排序</button><button id="rated">评分优先</button></div>
+</div>
+<div id="warning" class="notice" hidden></div>
+<div id="grid"></div>
+</main>
+<dialog id="locations">
+<button class="close" aria-label="关闭">×</button>
+<h2>切换城市</h2>
+<label class="field row"><input id="citySearch" type="search" placeholder="输入城市名或拼音" autofocus></label>
+<p class="muted" id="cityCount"></p><div id="places"></div>
+</dialog>
+<dialog id="detail">
+<button class="close" aria-label="关闭">×</button>
+<div class="details">
+<div id="art"></div>
+<div><h2 id="name"></h2><p class="muted" id="meta"></p>
+<div class="score"><b class="rating" id="score"></b><span class="muted" id="votes"></span></div>
+<div id="credits"></div><h3>剧情简介</h3><p id="intro" aria-live="polite"></p>
+<div class="notice" id="problem" hidden></div>
+<button id="open" class="outline">在豆瓣查看  ↗</button></div>
+</div>
+</dialog>
+<script>/*APP*/</script>
+</body>
+</html>
